@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Compensaciones y Beneficios</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de remuneración, sueldo y compensación total, rol estratégico de compensaciones y beneficios y relación entre sueldo, remuneración y beneficios.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Equidad interna y externa, teorías de motivación y equidad, políticas salariales, evaluación de puestos, benchmarking salarial y lectura de indicadores.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos prácticos en Pymes y grandes empresas sobre inequidad percibida, desajustes con el mercado, uso de beneficios, sistemas de nómina y ajustes de políticas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Diseño de mapas de compensación total, redacción de criterios salariales, pasos de la nómina, selección de indicadores y planes de mejora en compensaciones y beneficios.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Conceptos',
+            title: 'Remuneración y Sueldo',
+            instruction: 'Con tus palabras: ¿qué diferencia hay entre remuneración y sueldo?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('sueldo') || v.includes('salario')) &&
+                    (v.includes('fijo') || v.includes('regular') || v.includes('parte') || v.includes('mensual')) &&
+                    (v.includes('remuneracion') || v.includes('remuneración')) &&
+                    (v.includes('conjunto') || v.includes('incluye') || v.includes('horas extra') || v.includes('bono') || v.includes('otros conceptos'))
+                );
+            },
+            tutor: 'Pensá en el sueldo como parte fija y en la remuneración como el total en dinero.',
+            explanation: 'El sueldo es la parte fija y periódica de la remuneración; la remuneración incluye sueldo, horas extras, bonos y otros pagos en dinero.'
+        },
+        {
+            type: 'text',
+            badge: 'Compensación',
+            title: 'Concepto de Compensación',
+            instruction: '¿Qué incluye la compensación total de un colaborador?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('sueldo') ||
+                    v.includes('remuneracion') ||
+                    v.includes('beneficio') ||
+                    v.includes('bono') ||
+                    v.includes('seguro') ||
+                    v.includes('capacitacion')
+                );
+            },
+            tutor: 'La compensación va más allá del sueldo, incluye incentivos y beneficios.',
+            explanation: 'La compensación total integra remuneración monetaria (sueldo, bonos, extras) y beneficios no monetarios como seguros, capacitación o flexibilidad.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Elementos',
+            title: 'Elementos de la Compensación',
+            instruction: 'Selecciona elementos que forman parte de la compensación total.',
+            items: [
+                { text: 'Sueldo básico mensual', correct: true },
+                { text: 'Bonos o premios por desempeño', correct: true },
+                { text: 'Seguro médico o de vida', correct: true },
+                { text: 'Vacaciones no pagas sin registro', correct: false }
+            ],
+            tutor: 'Combiná pagos en dinero con beneficios no monetarios.',
+            explanation: 'La compensación total combina remuneración monetaria y beneficios que agregan valor a la experiencia laboral.'
+        },
+        {
+            type: 'text',
+            badge: 'Beneficios',
+            title: 'Concepto de Beneficios',
+            instruction: 'Explica qué son los beneficios dentro del sistema de compensación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('no monet') ||
+                    v.includes('no forma parte del sueldo') ||
+                    v.includes('experiencia') ||
+                    v.includes('valor') ||
+                    v.includes('seguro') ||
+                    v.includes('ticket') ||
+                    v.includes('capacitacion') ||
+                    v.includes('bienestar')
+                );
+            },
+            tutor: 'Pensá en todo lo que no es sueldo pero suma valor al trabajador.',
+            explanation: 'Los beneficios son componentes no monetarios del paquete que mejoran la experiencia del trabajador y completan la compensación total.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Relación',
+            title: 'Relación entre Conceptos',
+            instruction: 'Completa la cadena: ______ forma parte de la remuneración. La remuneración forma parte de la ______ total.',
+            blanks: ['Sueldo', 'compensación'],
+            tutor: 'Recordá la secuencia sueldo → remuneración → compensación total.',
+            explanation: 'El sueldo integra la remuneración, y ésta se integra en la compensación total del colaborador.'
+        },
+        {
+            type: 'text',
+            badge: 'Rol',
+            title: 'Rol Estratégico',
+            instruction: '¿Por qué las compensaciones y beneficios son una herramienta estratégica para RRHH?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('atrae') ||
+                    v.includes('retener') ||
+                    v.includes('motiva') ||
+                    v.includes('compromiso') ||
+                    v.includes('productiv') ||
+                    v.includes('talento') ||
+                    v.includes('estrateg')
+                );
+            },
+            tutor: 'Relacioná compensaciones con atracción, retención y motivación.',
+            explanation: 'Una política de compensaciones bien diseñada ayuda a atraer, motivar y retener talento, alineando personas y objetivos del negocio.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Motivación',
+            title: 'Objetivos de la Compensación',
+            instruction: 'Selecciona objetivos de una política de compensaciones y beneficios.',
+            items: [
+                { text: 'Atraer talento al mercado laboral', correct: true },
+                { text: 'Retener colaboradores valiosos', correct: true },
+                { text: 'Motivar y comprometer al personal', correct: true },
+                { text: 'Reducir al mínimo el reconocimiento', correct: false }
+            ],
+            tutor: 'Los objetivos combinan negocio y personas.',
+            explanation: 'Las compensaciones influyen en atracción, retención, motivación y compromiso de los colaboradores.'
+        },
+        {
+            type: 'text',
+            badge: 'Equidad',
+            title: 'Percepción de Equidad',
+            instruction: '¿Qué significa equidad en compensaciones según la Teoría de la Equidad?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('just') ||
+                    v.includes('equidad') ||
+                    v.includes('compar') ||
+                    v.includes('esfuerzo') ||
+                    v.includes('recompensa') ||
+                    v.includes('compan') ||
+                    v.includes('colega')
+                );
+            },
+            tutor: 'Pensá en la relación esfuerzo–recompensa y la comparación con otros.',
+            explanation: 'La equidad se basa en que la relación entre lo que el colaborador aporta y lo que recibe sea percibida como justa frente a otros.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Justicia',
+            title: 'Percepciones de Justicia',
+            instruction: 'Marca situaciones alineadas con una percepción justa de compensaciones.',
+            items: [
+                { text: 'Criterios claros y comunicados para otorgar bonos', color: 'green' },
+                { text: 'Diferencias salariales sin explicación entre puestos similares', color: 'red' },
+                { text: 'Escalas salariales basadas en responsabilidades y mercado', color: 'green' },
+                { text: 'Aumentos discrecionales sin criterios definidos', color: 'red' }
+            ],
+            tutor: 'La claridad y los criterios objetivos refuerzan la justicia percibida.',
+            explanation: 'Políticas claras y escalas basadas en responsabilidades y mercado fortalecen la percepción de equidad.'
+        },
+        {
+            type: 'text',
+            badge: 'Total',
+            title: 'Compensación Total',
+            instruction: '¿Por qué es importante comunicar el valor de la compensación total y no solo el sueldo?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('beneficio') ||
+                    v.includes('total') ||
+                    v.includes('valor') ||
+                    v.includes('paquete') ||
+                    v.includes('percib') ||
+                    v.includes('conocer')
+                );
+            },
+            tutor: 'Pensá en todo lo que la organización ofrece, más allá del monto en la cuenta.',
+            explanation: 'Comunicar la compensación total permite que las personas valoren tanto la remuneración como los beneficios asociados.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Estrategia',
+            title: 'Gestión Básica vs Estratégica',
+            instruction: 'Describe una diferencia entre gestión básica y gestión estratégica de compensaciones.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('solo') && (v.includes('pagar') || v.includes('cumplir') || v.includes('ley'))) ||
+                    v.includes('atraccion') ||
+                    v.includes('retencion') ||
+                    v.includes('alinear') ||
+                    v.includes('objetivo') ||
+                    v.includes('negocio')
+                );
+            },
+            tutor: 'Contrasta “pagar según convenio” con “diseñar un paquete competitivo y alineado al negocio”.',
+            explanation: 'La gestión básica se limita a cumplir la ley; la gestión estratégica usa la compensación para alinear talento y objetivos empresariales.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Elementos',
+            title: 'Remuneración vs Beneficios',
+            instruction: 'Marca en verde ejemplos de remuneración y en rojo ejemplos de beneficios.',
+            items: [
+                { text: 'Sueldo básico mensual', color: 'green' },
+                { text: 'Horas extras', color: 'green' },
+                { text: 'Seguro médico prepago', color: 'red' },
+                { text: 'Capacitación interna gratuita', color: 'red' }
+            ],
+            tutor: 'Separá pagos en dinero de beneficios no monetarios.',
+            explanation: 'La remuneración se expresa en dinero, mientras que los beneficios agregan valor sin ser parte del sueldo base.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Política Salarial',
+            title: 'Objetivos de la Política Salarial',
+            instruction: 'Selecciona objetivos correctos de una política salarial.',
+            items: [
+                { text: 'Equidad interna', correct: true },
+                { text: 'Competitividad externa', correct: true },
+                { text: 'Transparencia y consistencia', correct: true },
+                { text: 'Desorden y discrecionalidad', correct: false }
+            ],
+            tutor: 'Una buena política salarial equilibra justicia interna y mercado.',
+            explanation: 'La política salarial busca equidad interna, competitividad externa, motivación y transparencia.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación',
+            title: 'Evaluación de Puestos',
+            instruction: '¿Para qué sirve evaluar y clasificar puestos en la gestión de compensaciones?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('equidad') ||
+                    v.includes('valor relativo') ||
+                    v.includes('jerarqu') ||
+                    v.includes('escala') ||
+                    v.includes('banda') ||
+                    v.includes('coherenc')
+                );
+            },
+            tutor: 'Pensá en “valor relativo del puesto” y escalas salariales coherentes.',
+            explanation: 'La evaluación de puestos define el valor relativo de cada cargo y sirve de base para escalas salariales equitativas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Benchmarking',
+            title: 'Benchmarking Salarial',
+            instruction: 'Marca afirmaciones correctas sobre benchmarking salarial.',
+            items: [
+                { text: 'Permite comparar salarios con el mercado', color: 'green' },
+                { text: 'Ayuda a prevenir fuga de talento por sueldos bajos', color: 'green' },
+                { text: 'Se basa solo en intuición y rumores', color: 'red' },
+                { text: 'Considera también beneficios y condiciones de trabajo', color: 'green' }
+            ],
+            tutor: 'No se mira solo el sueldo, sino la compensación total.',
+            explanation: 'El benchmarking salarial compara remuneración y beneficios con el mercado para asegurar competitividad.'
+        },
+        {
+            type: 'text',
+            badge: 'Nómina',
+            title: 'Administración de Nómina',
+            instruction: 'Explica por qué la administración de la nómina es clave para RRHH.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('correcto') ||
+                    v.includes('error') ||
+                    v.includes('confianza') ||
+                    v.includes('cumplimiento') ||
+                    v.includes('legal') ||
+                    v.includes('satisfaccion') ||
+                    v.includes('pago')
+                );
+            },
+            tutor: 'Vinculá precisión de pagos con confianza, motivación y cumplimiento legal.',
+            explanation: 'Una nómina bien gestionada evita errores, reduce riesgos legales y sostiene la confianza de los colaboradores.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Procesos',
+            title: 'Procesos Clave',
+            instruction: 'Selecciona procesos principales de compensaciones y beneficios.',
+            items: [
+                { text: 'Políticas salariales', correct: true },
+                { text: 'Evaluación y clasificación de puestos', correct: true },
+                { text: 'Benchmarking salarial', correct: true },
+                { text: 'Marketing externo de productos', correct: false }
+            ],
+            tutor: 'Son los procesos que estructuran todo el sistema de compensación.',
+            explanation: 'El módulo destaca políticas salariales, evaluación de puestos, benchmarking, administración de nómina y comunicación de beneficios.'
+        },
+        {
+            type: 'text',
+            badge: 'Comunicación',
+            title: 'Comunicar Beneficios',
+            instruction: '¿Por qué no alcanza con tener buenos beneficios si no se comunican bien?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('no conocen') ||
+                    v.includes('no saben') ||
+                    v.includes('acceder') ||
+                    v.includes('uso') ||
+                    v.includes('percepcion') ||
+                    v.includes('transparenc')
+                );
+            },
+            tutor: 'Pensá en conocimiento, uso real y percepción de valor.',
+            explanation: 'Sin una comunicación clara, los beneficios no se valoran ni se usan, y pierden impacto en atracción y compromiso.'
+        },
+        {
+            type: 'traffic',
+            badge: 'PYME / Gran Empresa',
+            title: 'Contextos Diferentes',
+            instruction: 'Marca afirmaciones correctas sobre Pymes y grandes empresas.',
+            items: [
+                { text: 'Las Pymes suelen usar procesos más simples y flexibles', color: 'green' },
+                { text: 'Las grandes empresas cuentan con equipos especializados y sistemas integrados', color: 'green' },
+                { text: 'Solo las grandes empresas necesitan políticas salariales', color: 'red' },
+                { text: 'Ambos tipos de empresa deben alinear compensaciones con su estrategia', color: 'green' }
+            ],
+            tutor: 'Los principios son los mismos, cambia la escala y formalidad.',
+            explanation: 'Pymes y grandes empresas adaptan los procesos, pero todas deben asegurar coherencia, equidad y competitividad.'
+        },
+        {
+            type: 'text',
+            badge: 'Indicadores',
+            title: 'Indicadores de Efectividad',
+            instruction: 'Menciona al menos dos indicadores para evaluar compensaciones y beneficios.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let puntos = 0;
+                if (v.includes('rotacion') || v.includes('rotación')) puntos++;
+                if (v.includes('retencion') || v.includes('retención')) puntos++;
+                if (v.includes('satisfaccion') || v.includes('satisfacción')) puntos++;
+                if (v.includes('uso de beneficios') || v.includes('uso de los beneficios')) puntos++;
+                return puntos >= 2;
+            },
+            tutor: 'Recordá: rotación, retención, satisfacción, desempeño, uso de beneficios.',
+            explanation: 'La efectividad se mide con indicadores como rotación, retención, satisfacción, desempeño y uso de beneficios.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Caso Equidad',
+            title: 'Percepción de Inequidad',
+            instruction: 'Si dos empleados con tareas similares tienen grandes diferencias salariales sin explicación, ¿qué efectos puede tener en la motivación?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('injust') ||
+                    v.includes('equidad') ||
+                    v.includes('desmotiv') ||
+                    v.includes('malestar') ||
+                    v.includes('rotacion') ||
+                    v.includes('queja')
+                );
+            },
+            tutor: 'Conectá inequidad con desmotivación, quejas o intención de irse.',
+            explanation: 'Desajustes sin explicación dañan la percepción de justicia y pueden aumentar desmotivación y rotación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Caso PYME',
+            title: 'Compensaciones en Pyme',
+            instruction: 'Marca decisiones adecuadas para una Pyme con recursos limitados.',
+            items: [
+                { text: 'Definir una política salarial simple pero clara', color: 'green' },
+                { text: 'Tercerizar la liquidación de nómina a un estudio contable', color: 'green' },
+                { text: 'No comunicar los beneficios para “ahorrar tiempo”', color: 'red' },
+                { text: 'Elegir pocos beneficios pero bien gestionados', color: 'green' }
+            ],
+            tutor: 'La clave en Pymes es simplicidad, claridad y coherencia.',
+            explanation: 'Las Pymes pueden usar procesos simples, apoyarse en terceros y comunicar de forma directa sus beneficios.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Caso Mercado',
+            title: 'Detectando Desajustes',
+            instruction: 'Una empresa detecta, mediante benchmarking, que paga por debajo del mercado. ¿Qué acciones puede tomar?',
+            items: [
+                { text: 'Ajustar gradualmente los salarios clave', correct: true },
+                { text: 'Agregar beneficios de bajo costo pero alto valor percibido', correct: true },
+                { text: 'No hacer nada porque “nadie se queja”', correct: false },
+                { text: 'Revisar su propuesta de compensación total', correct: true }
+            ],
+            tutor: 'Combiná aumentos selectivos con rediseño de beneficios.',
+            explanation: 'El benchmarking permite ajustar sueldos críticos y fortalecer otros componentes de la compensación total.'
+        },
+        {
+            type: 'text',
+            badge: 'Caso Bono',
+            title: 'Bono por Desempeño',
+            instruction: 'Un vendedor recibe comisiones por objetivos. ¿Cómo impacta esto en su motivación según el manual?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('reconoc') ||
+                    v.includes('motiv') ||
+                    v.includes('esfuerzo') ||
+                    v.includes('resultado') ||
+                    v.includes('desempen') ||
+                    v.includes('alinear')
+                );
+            },
+            tutor: 'Pensá en la relación entre logro, recompensa y reconocimiento.',
+            explanation: 'Las comisiones refuerzan la percepción de que el esfuerzo y los resultados son reconocidos y recompensados.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Caso Beneficios',
+            title: 'Uso de Beneficios',
+            instruction: 'El uso de un beneficio es muy bajo. Marca respuestas adecuadas.',
+            items: [
+                { text: 'Revisar si se comunicó correctamente', color: 'green' },
+                { text: 'Analizar si el beneficio es realmente útil para el personal', color: 'green' },
+                { text: 'Mantenerlo igual aunque nadie lo use', color: 'red' },
+                { text: 'Adaptar o reemplazar el beneficio según las necesidades', color: 'green' }
+            ],
+            tutor: 'Los datos de uso orientan ajustes en el portafolio de beneficios.',
+            explanation: 'Medir el uso permite ajustar o sustituir beneficios para que tengan impacto real.'
+        },
+        {
+            type: 'text',
+            badge: 'Caso Gran Empresa',
+            title: 'Sistemas Integrados',
+            instruction: '¿Qué ventajas tiene para una gran empresa usar un sistema integrado de RRHH para la nómina y beneficios?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('automat') ||
+                    v.includes('error') ||
+                    v.includes('control') ||
+                    v.includes('informacion') ||
+                    v.includes('report') ||
+                    v.includes('volumen')
+                );
+            },
+            tutor: 'Pensá en volumen de datos, precisión y reportes.',
+            explanation: 'Los sistemas integrados permiten gestionar grandes volúmenes de datos con menos errores y mejor información para decisiones.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Caso Comunicación',
+            title: 'Plan de Comunicación',
+            instruction: 'Selecciona elementos adecuados de un plan para comunicar beneficios.',
+            items: [
+                { text: 'Explicar qué incluye cada beneficio y cómo se accede', correct: true },
+                { text: 'Definir canales: mail, intranet, reuniones', correct: true },
+                { text: 'Aclarar quiénes son elegibles y condiciones', correct: true },
+                { text: 'Usar lenguaje técnico difícil para todos', correct: false }
+            ],
+            tutor: 'El mensaje debe ser claro, útil y accesible.',
+            explanation: 'Un buen plan define contenido, canales, elegibilidad y un lenguaje cercano a las personas.'
+        },
+        {
+            type: 'text',
+            badge: 'Caso Ajuste',
+            title: 'Revisión Periódica',
+            instruction: '¿Por qué es importante revisar periódicamente las políticas de compensaciones y beneficios?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('mercado') ||
+                    v.includes('inflacion') ||
+                    v.includes('cambio') ||
+                    v.includes('necesidad') ||
+                    v.includes('ajust') ||
+                    v.includes('competit')
+                );
+            },
+            tutor: 'Pensá en cambios del mercado, de la empresa y de las personas.',
+            explanation: 'Las revisiones periódicas mantienen las políticas actualizadas, competitivas y alineadas con la realidad interna y externa.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Caso Indicadores',
+            title: 'Lectura de Indicadores',
+            instruction: 'Marca interpretaciones correctas de los indicadores de compensaciones.',
+            items: [
+                { text: 'Alta rotación puede indicar problemas de compensación o clima', color: 'green' },
+                { text: 'Alta retención siempre es positiva, sin analizar el desempeño', color: 'red' },
+                { text: 'Bajo uso de beneficios puede señalar fallas en diseño o comunicación', color: 'green' },
+                { text: 'Nunca es necesario combinar datos cuantitativos y cualitativos', color: 'red' }
+            ],
+            tutor: 'Los indicadores se analizan en conjunto y en contexto.',
+            explanation: 'La lectura integrada de rotación, retención, satisfacción y uso de beneficios orienta mejoras en el sistema.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Mapa',
+            title: 'Mapa de Compensación',
+            instruction: 'Marca componentes que incluirías en un mapa de compensación total.',
+            items: [
+                { text: 'Sueldo básico y adicionales', correct: true },
+                { text: 'Bonos, comisiones e incentivos', correct: true },
+                { text: 'Beneficios como seguro y capacitación', correct: true },
+                { text: 'Gastos personales del dueño', correct: false }
+            ],
+            tutor: 'El mapa debe mostrar todo lo que recibe el colaborador por su trabajo.',
+            explanation: 'El mapa de compensación total integra remuneración monetaria y beneficios relevantes para el colaborador.'
+        },
+        {
+            type: 'text',
+            badge: 'Política',
+            title: 'Redactar un Criterio',
+            instruction: 'Redactá un criterio para definir aumentos salariales en una política salarial.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('desempe') ||
+                    v.includes('inflacion') ||
+                    v.includes('mercado') ||
+                    v.includes('antiguedad') ||
+                    v.includes('periodic') ||
+                    v.includes('criterio')
+                );
+            },
+            tutor: 'Podés combinar desempeño, inflación, mercado y antigüedad.',
+            explanation: 'Los criterios deben ser claros, objetivos y alineados con las posibilidades y estrategia de la empresa.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Procesos',
+            title: 'Pasos de la Nómina',
+            instruction: 'Completa tres pasos del proceso de administración de la nómina.',
+            blanks: ['Recopilación de novedades', 'Cálculo de haberes y deducciones', 'Generación de recibos y pago'],
+            tutor: 'Pensá el proceso desde la novedad hasta el pago y las declaraciones.',
+            explanation: 'La nómina incluye novedades, aplicación de normas, cálculo, emisión de recibos y presentación de obligaciones.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Errores',
+            title: 'Errores a Evitar',
+            instruction: 'Marca prácticas que deberían evitarse en compensaciones y beneficios.',
+            items: [
+                { text: 'No documentar las políticas salariales', color: 'red' },
+                { text: 'No revisar los sueldos frente al mercado por años', color: 'red' },
+                { text: 'No comunicar cambios en beneficios', color: 'red' },
+                { text: 'Medir solo el costo y nunca el impacto en retención', color: 'red' }
+            ],
+            tutor: 'La falta de documentación, revisión y medición debilita todo el sistema.',
+            explanation: 'Los errores frecuentes se relacionan con falta de políticas, actualización y evaluación del impacto.'
+        },
+        {
+            type: 'text',
+            badge: 'Caso RRHH',
+            title: 'RRHH en Pyme',
+            instruction: 'En una Pyme, ¿qué puede hacer RRHH para profesionalizar la gestión de compensaciones con pocos recursos?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('politica simple') ||
+                    v.includes('manual') ||
+                    v.includes('consultor') ||
+                    v.includes('terceriz') ||
+                    v.includes('comunic') ||
+                    v.includes('benchmark')
+                );
+            },
+            tutor: 'Mencioná pasos simples: política básica, comunicación, apoyo externo si hace falta.',
+            explanation: 'Incluso con pocos recursos, es posible definir políticas básicas, comunicar y apoyarse en consultoría o estudios contables.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Indicadores',
+            title: 'Elegir Indicadores',
+            instruction: 'Selecciona indicadores útiles para seguir la política de compensaciones.',
+            items: [
+                { text: 'Rotación voluntaria por categoría', correct: true },
+                { text: 'Uso de beneficios por tipo', correct: true },
+                { text: 'Satisfacción con remuneración y beneficios', correct: true },
+                { text: 'Color de las paredes de la oficina', correct: false }
+            ],
+            tutor: 'Elegí indicadores que se relacionen con talento, uso y percepción.',
+            explanation: 'Los indicadores deben vincularse con retención, satisfacción y uso real de la propuesta de valor.'
+        },
+        {
+            type: 'text',
+            badge: 'Mejora',
+            title: 'Mejora Continua',
+            instruction: 'Propone una acción de mejora a partir de detectar alta rotación en un sector clave.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('revisar') ||
+                    v.includes('ajustar') ||
+                    v.includes('beneficio') ||
+                    v.includes('clima') ||
+                    v.includes('entrevista de salida') ||
+                    v.includes('benchmark')
+                );
+            },
+            tutor: 'Conectá diagnóstico (entrevistas, benchmarking) con acciones concretas.',
+            explanation: 'La alta rotación requiere investigar causas y ajustar compensaciones, beneficios o condiciones de trabajo.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Comunicación',
+            title: 'Buenas Prácticas de Comunicación',
+            instruction: 'Marca prácticas correctas para comunicar un nuevo beneficio.',
+            items: [
+                { text: 'Explicar objetivo y valor del beneficio', color: 'green' },
+                { text: 'Detallar elegibilidad y pasos para inscribirse', color: 'green' },
+                { text: 'Enviar la info una sola vez y nunca más recordarla', color: 'red' },
+                { text: 'Usar varios canales para llegar a todos', color: 'green' }
+            ],
+            tutor: 'La comunicación debe ser clara, repetida y multicanal.',
+            explanation: 'La comunicación continua y clara maximiza el uso y la valoración de los beneficios.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis',
+            title: 'Síntesis del Módulo',
+            instruction: 'Resumí en una frase qué entendés por “compensaciones y beneficios como herramienta estratégica”.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('estrateg') ||
+                    v.includes('talento') ||
+                    v.includes('negocio') ||
+                    v.includes('atraer') ||
+                    v.includes('retener') ||
+                    v.includes('motivar') ||
+                    v.includes('valor')
+                );
+            },
+            tutor: 'Integrá personas, negocio y valor agregado.',
+            explanation: 'El módulo muestra que compensaciones y beneficios son una palanca para gestionar talento y apoyar la estrategia empresarial.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
